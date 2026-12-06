@@ -1,0 +1,358 @@
+/* about.php: hero, intro, 4 steps, split section, quote, contact, footer.
+   Pictures: assets/about-hero.jpg and assets/about-side.jpg (a soft colour shows if missing). */
+:root {
+  --green: #1b3d30;
+  --sand: #e3e1d3;
+  --cream: #efeee4;
+  --muted: #5d625f;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: var(--green);
+  background: var(--cream);
+}
+
+a {
+  color: var(--green);
+}
+
+/* Navigation (sits on top of the hero) */
+.nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 5vw;
+}
+
+.nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.nav-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.nav-links a {
+  padding: 4px 8px;
+}
+
+.nav-links a.current {
+  background: #fff;
+  color: var(--green);
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  padding: 120px 8vw 100px;
+  background:
+    linear-gradient(180deg, rgba(27, 61, 48, 0.25), rgba(27, 61, 48, 0.55)),
+    url("assets/ppp.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #8fa89a 0%, #c9c7a8 60%, #b8a77a 100%);
+}
+
+.hero-text {
+  max-width: 560px;
+  color: #fff;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  line-height: 1;
+  font-weight: 900;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+
+.hero p {
+  margin: 0;
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+/* Intro */
+.intro {
+  padding: 64px 8vw 56px;
+  text-align: center;
+  background: var(--sand);
+}
+
+.intro p {
+  max-width: 760px;
+  margin: 0 auto;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+/* Steps */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+  padding: 0 8vw 72px;
+  background: var(--sand);
+}
+
+.step {
+  text-align: center;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.icon svg {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.step h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.step hr {
+  width: 28px;
+  margin: 14px auto;
+  border: 0;
+  border-top: 2px solid var(--green);
+  opacity: 0.5;
+}
+
+.step p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* Split section */
+.split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 460px;
+  background: #fff;
+}
+
+.split-img {
+  background:
+    url("assets/iii.jpg") center / cover no-repeat,
+    linear-gradient(135deg, #c8a97a 0%, #a97b50 100%);
+}
+
+.split-text {
+  padding: 56px 6vw;
+  align-self: center;
+}
+
+.split-text h2 {
+  margin: 0 0 20px;
+  font-size: 2.6rem;
+  font-weight: 900;
+  color: var(--green);
+}
+
+.split-text p {
+  margin: 0 0 16px;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.split-text a {
+  font-weight: 700;
+}
+
+/* Quote + Instagram badge */
+.quote {
+  position: relative;
+  padding: 90px 8vw 48px;
+  text-align: center;
+  background: var(--cream);
+}
+
+.badge {
+  position: absolute;
+  top: -34px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+
+.badge svg {
+  width: 32px;
+  height: 32px;
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 1.8;
+}
+
+.badge .dot {
+  fill: var(--green);
+  stroke: none;
+}
+
+.badge:hover svg {
+  stroke: #7a3d1c;
+}
+
+.quote p {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: 1.6rem;
+  line-height: 1.5;
+}
+
+.quote hr {
+  width: 40px;
+  margin: 36px auto 0;
+  border: 0;
+  border-top: 2px solid var(--green);
+  opacity: 0.4;
+}
+
+/* Contact */
+.contact {
+  padding: 24px 8vw 56px;
+  text-align: center;
+  background: var(--cream);
+}
+
+.contact h2 {
+  margin: 0 0 28px;
+  font-size: 1.8rem;
+  font-weight: 800;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.contact-grid>div {
+  padding: 24px 16px;
+  background: #fff;
+  border-radius: 18px;
+}
+
+.label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.contact-grid a,
+.contact-grid span:not(.label) {
+  font-size: 1.05rem;
+  word-break: break-word;
+}
+
+/* Footer */
+.footer {
+  padding: 28px 8vw 40px;
+  text-align: center;
+  background: var(--cream);
+}
+
+.footer a {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #b0541f;
+}
+
+.footer a:hover {
+  text-decoration: underline;
+}
+
+/* Smaller screens */
+@media (max-width: 900px) {
+  .steps {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .split {
+    grid-template-columns: 1fr;
+  }
+
+  .split-img {
+    min-height: 280px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .nav-links {
+    gap: 8px;
+  }
+
+  .hero {
+    padding-top: 150px;
+  }
+
+  .intro p {
+    font-size: 1.2rem;
+  }
+}

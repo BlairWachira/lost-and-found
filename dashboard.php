@@ -42,7 +42,7 @@ $items = $stmt->fetchAll();
 <nav class="actions">
     <a href="add-item.php" class="btn btn-add">Add items</a>
     <a href="about.php"    class="btn btn-blue">About</a>
-    <a href="contacts.php" class="btn btn-blue">Contacts</a>
+    <a href="myitems.php"  class="btn btn-blue">My items</a>
 </nav>
 
 <main>

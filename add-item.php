@@ -56,47 +56,62 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Item | Lost & Found</title>
-    <link rel="stylesheet" href="additem.css">
+    <link rel="stylesheet" href="Additem.css">
 </head>
 <body>
-
 <div class="page">
-    <div class="collage" role="img" aria-label="Collage of lost and found items"></div>
 
-    <form class="panel" method="post" enctype="multipart/form-data">
-        <h1>Add Item</h1>
+    <div class="intro">
+        <span class="brand">Lost &amp; Found</span>
+        <h1>Found something?<br>Help it get home.</h1>
+        <p>Add the item and its owner can find you.</p>
+    </div>
+
+    <form class="card" method="post" enctype="multipart/form-data">
+        <h2>Add Item</h2>
 
         <?php if ($error): ?>
             <p class="error" role="alert"><?= e($error) ?></p>
         <?php endif; ?>
 
         <label for="item_name">Item name</label>
-        <input type="text" id="item_name" name="item_name" placeholder="e.g. Black backpack"
-               value="<?= e($_POST['item_name'] ?? '') ?>" required>
+        <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7l-8-4-8 4v10l8 4 8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+            <input type="text" id="item_name" name="item_name" placeholder="e.g. Black backpack"
+                   value="<?= e($_POST['item_name'] ?? '') ?>" required>
+        </div>
 
         <label for="description">Short description (optional)</label>
-        <input type="text" id="description" name="description" placeholder="Colour, brand, where you found it"
-               value="<?= e($_POST['description'] ?? '') ?>">
+        <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <input type="text" id="description" name="description" placeholder="Colour, brand, where you found it"
+                   value="<?= e($_POST['description'] ?? '') ?>">
+        </div>
 
         <label for="item_picture">Add Item Picture</label>
-        <label class="file-box" for="item_picture"><span id="file-name">Item picture add</span></label>
+        <label class="field file-box" for="item_picture">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M21 17l-5-5-9 7"/></svg>
+            <span id="file-name">Choose a picture...</span>
+        </label>
         <input type="file" id="item_picture" name="item_picture" accept="image/*" required>
 
         <label for="contact">Add your Contact</label>
-        <input type="text" id="contact" name="contact" placeholder="Phone number or email"
-               value="<?= e($_POST['contact'] ?? '') ?>" required>
-
-        <div class="row">
-            <a href="dashboard.php" class="cancel">Cancel</a>
-            <button type="submit">Add item</button>
+        <div class="field">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            <input type="text" id="contact" name="contact" placeholder="Phone number or email"
+                   value="<?= e($_POST['contact'] ?? '') ?>" required>
         </div>
+
+        <button type="submit" class="btn-submit">Add item</button>
+        <p class="switch"><a href="dashboard.php">Cancel</a></p>
     </form>
+
 </div>
 
 <script>
 document.getElementById('item_picture').addEventListener('change', function () {
     document.getElementById('file-name').textContent =
-        this.files.length ? this.files[0].name : 'Item picture add';
+        this.files.length ? this.files[0].name : 'Choose a picture...';
 });
 </script>
 </body>
